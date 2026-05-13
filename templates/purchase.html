@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Purchase Product</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <h1>Purchase Product</h1>
+
+    <form method="POST">
+
+        <label>Choose Product</label>
+
+        <select name="product_id">
+
+            {% for product in products %}
+
+            <option value="{{ product[0] }}">
+                {{ product[1] }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Choose Customer</label>
+
+        <select name="customer_id">
+
+            {% for customer in customers %}
+
+            <option value="{{ customer[0] }}">
+                {{ customer[1] }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Quantity</label>
+
+        <input
+            type="number"
+            name="quantity"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Purchase
+        </button>
+
+    </form>
+
+</body>
+
+</html>
